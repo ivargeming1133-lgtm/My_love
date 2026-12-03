@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY_LOVE</title>
+<style>
+:root{--a:#b0125a;--b:#ff4d8d;--c:#ff9ecd;--t:#fff;--sh:#880e4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:var(--b);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#bg{position:fixed;inset:0;background:linear-gradient(180deg,var(--a),var(--b),var(--c));overflow:hidden;z-index:0}
+.h{position:absolute;bottom:-60px;animation:up linear infinite;will-change:transform}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-120vh)}}
+.screen{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+h1{font-size:38px;letter-spacing:5px;margin:0;text-shadow:0 0 14px var(--sh)}
+#fp{width:200px;height:200px;position:relative;touch-action:none;cursor:pointer}
+#fp svg{position:absolute;inset:0}
+#ring{transition:none}
+.hint{opacity:.95}
+details{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:14px;right:14px;z-index:2;background:rgba(136,14,79,.55);border-radius:14px;padding:10px 14px;-webkit-user-select:auto;user-select:auto}
+summary{cursor:pointer;font-weight:600}
+details label{display:block;margin:10px 0 4px;font-size:14px}
+textarea{width:100%;height:90px;border-radius:10px;border:0;padding:8px;font:inherit;font-size:15px;color:#333}
+input[type=file]{width:100%;font-size:14px}
+#show{position:fixed;inset:0;z-index:5;display:none;overflow:hidden;background:linear-gradient(180deg,var(--a),var(--b),var(--c))}
+#roll{position:absolute;left:0;right:0;top:0;padding:0 28px;text-align:center;will-change:transform}
+#roll p{font-size:28px;font-weight:700;line-height:1.4;margin:28px 0;text-shadow:0 0 12px var(--sh)}
+#roll img{width:100%;max-width:420px;border:4px solid #fff;border-radius:22px;box-shadow:0 8px 18px rgba(136,14,79,.5);margin:20px 0;display:block;margin-inline:auto}
+.ph{height:200px;max-width:420px;margin:20px auto;border:4px solid #fff;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:60px}
+#x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:6;background:rgba(0,0,0,.25);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:22px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<div class="screen" id="home">
+  <h1>MY_LOVE</h1>
+  <div id="fp">
+    <svg viewBox="0 0 200 200" width="200" height="200">
+      <circle cx="100" cy="100" r="94" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="6"/>
+      <circle id="ring" cx="100" cy="100" r="94" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6" transform="rotate(-90 100 100)"/>
+      <g id="ico" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75">
+        <path d="M60 78c10-18 28-26 46-22 22 5 36 24 34 48"/>
+        <path d="M72 120c-4-20 2-38 18-46 14-7 32-2 40 12 5 10 5 22 2 34"/>
+        <path d="M86 140c-4-14-2-28 6-36 8-7 20-6 26 2 4 6 4 14 1 24"/>
+        <path d="M102 112c0 14 2 28 8 40"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hint">Far saar oo hay 2 ilbiriqsi</div>
+</div>
+
+<details id="set">
+  <summary>Dejinta (heesta, sawirada, qoraalka)</summary>
+  <label>Heesta (mp3)</label><input type="file" id="song" accept="audio/*">
+  <label>Sawirada</label><input type="file" id="imgs" accept="image/*" multiple>
+  <label>Qoraallada (mid sadar kasta)</label>
+  <textarea id="txt">Qoraal 1: halkan ku qor fariintaada
+Qoraal 2: ku qor wax kale
+Qoraal 3: iyo wax kale</textarea>
+</details>
+
+<div id="show"><button id="x" aria-label="Xir">✕</button><div id="roll"></div></div>
+<audio id="aud" loop></audio>
+
+<script>
+(function(){
+  var bg=document.getElementById('bg'),cols=['#fff','#ffb3d1','#ff80ab','#ff5c8d'];
+  for(var i=0;i<30;i++){
+    var d=document.createElement('div');d.className='h';d.textContent='❤';
+    d.style.left=(Math.random()*96)+'%';
+    d.style.fontSize=(14+Math.random()*34)+'px';
+    d.style.color=cols[i%4];d.style.opacity=.25+Math.random()*.5;
+    d.style.animationDuration=(10+Math.random()*16)+'s';
+    d.style.animationDelay=(-Math.random()*20)+'s';
+    bg.appendChild(d);
+  }
+  var fp=document.getElementById('fp'),ring=document.getElementById('ring'),ico=document.getElementById('ico');
+  var aud=document.getElementById('aud'),show=document.getElementById('show'),roll=document.getElementById('roll');
+  var songIn=document.getElementById('song'),imgIn=document.getElementById('imgs'),txt=document.getElementById('txt');
+  var L=590.6,prog=0,holding=false,last=0,raf=0,scrollRaf=0,open=false;
+  function draw(){ring.style.strokeDashoffset=L*(1-prog);ico.style.opacity=.75+.25*prog}
+  function tick(t){
+    var dt=last?(t-last)/1000:0;last=t;
+    prog=Math.max(0,Math.min(1,prog+(holding?dt/2:-dt/0.6)));
+    draw();
+    if(prog>=1&&holding){holding=false;if(navigator.vibrate)navigator.vibrate(60);start();return}
+    if(prog>0||holding){raf=requestAnimationFrame(tick)}else{last=0;raf=0}
+  }
+  function kick(){if(!raf){last=0;raf=requestAnimationFrame(tick)}}
+  fp.addEventListener('pointerdown',function(e){
+    e.preventDefault();holding=true;kick();
+    if(aud.src){aud.play().catch(function(){})}
+    if(navigator.vibrate)navigator.vibrate(15);
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(n){
+    fp.addEventListener(n,function(){holding=false;if(!open&&aud.src&&prog<1){aud.pause();aud.currentTime=0}kick()});
+  });
+  var imgData=[];
+  function rd(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
+  songIn.addEventListener('change',function(){
+    if(songIn.files[0]){rd(songIn.files[0],function(u){aud.src=u})}
+  });
+  imgIn.addEventListener('change',function(){
+    imgData=[];
+    Array.prototype.slice.call(imgIn.files).forEach(function(f,i){rd(f,function(u){imgData[i]=u})});
+  });
+  function start(){
+    open=true;roll.innerHTML='';
+    var h=document.createElement('div');h.style.cssText='font-size:70px;padding:24px 0';h.textContent='❤';roll.appendChild(h);
+    var lines=txt.value.split('\n').filter(function(s){return s.trim()});
+    var imgs=imgData.filter(Boolean);
+    var n=Math.max(lines.length,imgs.length);
+    for(var i=0;i<n;i++){
+      if(i<imgs.length){var im=document.createElement('img');im.src=imgs[i];roll.appendChild(im)}
+      else if(!imgs.length){var ph=document.createElement('div');ph.className='ph';ph.textContent='❤';roll.appendChild(ph)}
+      if(i<lines.length){var p=document.createElement('p');p.textContent=lines[i];roll.appendChild(p)}
+    }
+    var e=document.createElement('div');e.style.cssText='font-size:90px;padding:30px 0';e.textContent='❤';roll.appendChild(e);
+    show.style.display='block';
+    if(aud.src){aud.play().catch(function(){})}
+    var H=window.innerHeight,y=H,t0=0;
+    function step(t){
+      if(!t0)t0=t;var dt=(t-t0)/1000;t0=t;
+      y-=50*dt;roll.style.transform='translateY('+y+'px)';
+      if(y>-roll.offsetHeight-20){scrollRaf=requestAnimationFrame(step)}
+    }
+    setTimeout(function(){scrollRaf=requestAnimationFrame(step)},300);
+  }
+  document.getElementById('x').addEventListener('click',function(){
+    cancelAnimationFrame(scrollRaf);show.style.display='none';open=false;
+    aud.pause();aud.currentTime=0;prog=0;draw();
+  });
+})();
+</script>
+</body>
+</html>
